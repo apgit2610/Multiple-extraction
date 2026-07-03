@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workday Custom Report Extractor</title>
+    <meta name="description" content="Automate and monitor Workday Custom Report loading using Playwright and FastAPI.">
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="background-decor">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <h1 class="app-title">Workday Report Extractor</h1>
+            <p class="app-subtitle">Secure, automated custom report session verification and loading engine</p>
+        </header>
+
+        <!-- Main Card -->
+        <section class="glass-card main-card">
+            <form id="extractor-form" class="extractor-form" enctype="multipart/form-data">
+                <div class="input-group">
+                    <label for="excel-file" class="input-label">Upload Excel File (.xlsx)</label>
+                    <input 
+                        type="file" 
+                        id="excel-file" 
+                        name="file" 
+                        accept=".xlsx"
+                        required 
+                        class="url-input"
+                    >
+                </div>
+                <button type="submit" id="submit-btn" class="submit-btn">
+                    <span>Extract Reports</span>
+                    <div class="btn-shine"></div>
+                </button>
+            </form>
+        </section>
+
+        <!-- Loading State -->
+        <section id="loading-container" class="glass-card status-card hidden">
+            <div class="loading-wrapper">
+                <div class="spinner">
+                    <div class="spinner-inner"></div>
+                </div>
+                <div class="loading-text">
+                    <h3 class="loading-heading">Automating Workday Session...</h3>
+                    <p class="loading-description">Parsing Excel, checking login state, and processing each report link. This will take a moment depending on the number of links.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Results Card -->
+        <section id="results-container" class="glass-card status-card hidden">
+            <div class="results-header">
+                <h2 class="section-title">Extraction Results</h2>
+                <button id="download-btn" class="download-btn hidden" type="button">
+                    <span>Download Excel</span>
+                </button>
+            </div>
+            
+            <div id="cards-wrapper" class="cards-wrapper">
+                <!-- Dynamically generated cards go here -->
+            </div>
+        </section>
+    </main>
+
+    <footer class="app-footer">
+        <p>Modular Automation Engine &copy; 2026. Credentials managed securely via server environment variables.</p>
+    </footer>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="/static/app.js"></script>
+</body>
+</html>
